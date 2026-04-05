@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PNG Please | High-End Editorial Assets</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-high": "#e0e2e9",
+          "surface-container": "#e6e8ee",
+          "background": "#f5f6fb",
+          "tertiary-container": "#fa8fdb",
+          "secondary-container": "#d1ccff",
+          "primary": "#3c4ec6",
+          "on-primary": "#f3f1ff",
+          "outline": "#75777b",
+          "secondary": "#564cb5",
+          "surface-variant": "#dadde4",
+          "on-surface": "#2c2f33",
+          "error": "#b41340",
+          "surface-container-low": "#eff0f6",
+          "surface": "#f5f6fb",
+          "surface-container-highest": "#dadde4",
+          "on-secondary-container": "#4136a0",
+          "on-surface-variant": "#595c60",
+          "outline-variant": "#abadb2",
+          "tertiary": "#93387e"
+        },
+        borderRadius: {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "headline": ["Plus Jakarta Sans"],
+          "body": ["Plus Jakarta Sans"],
+          "serif": ["Instrument Serif"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+  .checkerboard {
+    background-color: #ffffff;
+    background-image: linear-gradient(45deg,#E5E7F0 25%,transparent 25%),linear-gradient(-45deg,#E5E7F0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E5E7F0 75%),linear-gradient(-45deg,transparent 75%,#E5E7F0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0,0 10px,10px -10px,-10px 0px;
+  }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; display:inline-block; vertical-align:middle; }
+  @keyframes fadeInScale { from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)} }
+  @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+  @keyframes slideUp { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes toastIn { from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)} }
+  @keyframes toastOut { from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(10px) scale(0.95)} }
+  .modal-overlay { animation:fadeIn 0.2s ease forwards; }
+  .modal-panel   { animation:fadeInScale 0.25s cubic-bezier(.16,1,.3,1) forwards; }
+  .auth-panel    { animation:slideUp 0.3s cubic-bezier(.16,1,.3,1) forwards; }
+  .asset-card { cursor:pointer; }
+  .asset-card:hover .asset-thumb { transform:scale(1.02); box-shadow:0 20px 40px rgba(60,78,198,.12); }
+  .asset-thumb { transition:transform .25s ease,box-shadow .25s ease; }
+  .scrollbar-hide::-webkit-scrollbar { display:none; }
+  .scrollbar-hide { -ms-overflow-style:none; scrollbar-width:none; }
+  .hero-mesh {
+    background:radial-gradient(ellipse 60% 50% at 20% 40%,#d1ccff55 0%,transparent 70%),
+               radial-gradient(ellipse 50% 40% at 80% 60%,#fa8fdb22 0%,transparent 70%);
+  }
+  .filter-btn.active { background:#3c4ec6!important; color:#f3f1ff!important; border-color:#3c4ec6!important; }
+  .sort-btn.active { background:#e0e2e9; font-weight:700; }
+  #toast-container { position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none; }
+  .toast { display:flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9999px;background:#0D1340;color:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(13,19,64,0.25);animation:toastIn 0.3s cubic-bezier(.16,1,.3,1) forwards;pointer-events:auto;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif; }
+  .toast.out { animation:toastOut 0.25s ease forwards; }
+  .pro-badge { color:#93387e; }
+  .wishlist-icon-filled { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24!important; color:#b41340!important; }
+</style>
+</head>
+<body class="bg-background font-body text-on-surface selection:bg-primary/20 overflow-x-hidden">
+
+<div id="toast-container"></div>
+
+<!-- NAV -->
+<header class="sticky top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-[0px_8px_24px_rgba(26,47,170,0.05)]">
+  <nav class="flex items-center justify-between px-6 md:px-8 py-4 max-w-screen-2xl mx-auto">
+    <div class="flex items-center gap-10">
+      <a class="text-xl font-bold text-[#1A2FAA] tracking-tight" href="#" onclick="resetAll();return false;">PNG Please</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-tight">
+        <div class="relative group">
+          <button class="flex items-center gap-1 text-[#3c4ec6] font-bold pb-1 hover:text-[#1A2FAA] transition-colors cursor-default">
+            Browse <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          </button>
+          <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-[0px_12px_32px_rgba(26,47,170,0.1)] border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60]">
+            <a class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#3c4ec6] font-medium transition-colors cursor-pointer" onclick="filterAndScroll('Nature')">Botanical</a>
+            <a class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#3c4ec6] font-medium transition-colors cursor-pointer" onclick="filterAndScroll('Abstract')">Crystals</a>
+            <a class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#3c4ec6] font-medium transition-colors cursor-pointer" onclick="filterAndScroll('Abstract')">3D Shapes</a>
+            <a class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#3c4ec6] font-medium transition-colors cursor-pointer" onclick="filterAndScroll('Abstract')">Abstract</a>
+            <a class="block px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-[#3c4ec6] font-medium transition-colors cursor-pointer" onclick="filterAndScroll('All')">Vintage</a>
+          </div>
+        </div>
+        <a class="text-slate-600 hover:text-[#3c4ec6] transition-all cursor-pointer" onclick="filterAndScroll('All')">Categories</a>
+        <a class="text-slate-600 hover:text-[#3c4ec6] transition-all cursor-pointer" onclick="sortAndScroll('Popular')">Rare Finds</a>
+        <a class="text-slate-600 hover:text-[#3c4ec6] transition-all cursor-pointer" onclick="sortAndScroll('Featured')">Staff Picks</a>
+        <a class="text-slate-600 hover:text-[#3c4ec6] transition-all cursor-pointer" onclick="sortAndScroll('Featured')">New Arrivals</a>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="openAuth('login')" class="hidden md:block px-5 py-2 text-sm font-semibold text-[#3c4ec6] hover:bg-primary/5 rounded-full transition-colors">Log In</button>
+      <button onclick="openAuth('signup')" class="px-6 py-2 bg-[#3c4ec6] rounded-full text-sm font-bold text-white shadow-lg hover:bg-[#1A2FAA] active:scale-95 transition-all">Sign Up</button>
+      <button class="md:hidden p-2 rounded-lg hover:bg-surface-container transition-colors" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-6 py-4 flex flex-col gap-3 text-sm font-medium">
+    <a class="text-[#3c4ec6] font-bold cursor-pointer" onclick="filterAndScroll('All');document.getElementById('mobileMenu').classList.add('hidden')">Browse All</a>
+    <a class="text-slate-600 cursor-pointer" onclick="filterAndScroll('Nature');document.getElementById('mobileMenu').classList.add('hidden')">Botanical</a>
+    <a class="text-slate-600 cursor-pointer" onclick="filterAndScroll('Abstract');document.getElementById('mobileMenu').classList.add('hidden')">Abstract</a>
+    <a class="text-slate-600 cursor-pointer" onclick="filterAndScroll('Interior');document.getElementById('mobileMenu').classList.add('hidden')">Interior</a>
+    <a class="text-slate-600 cursor-pointer" onclick="filterAndScroll('Technology');document.getElementById('mobileMenu').classList.add('hidden')">Technology</a>
+  </div>
+</header>
+
+<main class="max-w-[1280px] mx-auto px-4 md:px-6 py-12">
+
+  <!-- HERO -->
+  <section class="text-center py-20 md:py-28 px-4 hero-mesh rounded-2xl mb-4">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 rounded-full text-xs font-bold text-primary tracking-widest uppercase mb-6">
+      <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1,'wght' 700,'GRAD' 0,'opsz' 20">auto_awesome</span>
+      25,000+ curated assets
+    </div>
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-on-surface mb-6 leading-[1.08]">
+      The fastest transparent<br/>
+      <span class="font-serif italic font-normal text-primary">PNG discovery</span> platform
+    </h1>
+    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+      High-end editorial assets for digital creators. No background, no friction — just pure creative flow with the world's most curated library.
+    </p>
+    <div class="relative max-w-3xl mx-auto mb-8">
+      <div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+        <span class="material-symbols-outlined text-outline text-2xl">search</span>
+      </div>
+      <input id="searchInput" class="w-full h-16 pl-16 pr-14 bg-white rounded-full shadow-[0px_12px_32px_rgba(26,47,170,0.08)] border border-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary/30 text-on-surface placeholder:text-outline-variant text-base md:text-lg transition-all" placeholder="Search (e.g. 'Golden Statue', 'Tropical Leaf'…)" type="text" oninput="handleSearch(this.value)"/>
+      <button id="clearSearchBtn" onclick="clearSearch()" class="absolute inset-y-0 right-5 hidden items-center justify-center w-8 h-8 my-auto rounded-full text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+    <div class="flex items-center justify-center gap-2 flex-wrap">
+      <span class="text-sm text-outline-variant mr-1">Popular:</span>
+      <span class="px-4 py-1.5 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer" onclick="quickSearch('Holo')">Cyberpunk</span>
+      <span class="px-4 py-1.5 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer" onclick="quickSearch('Glass')">Glass Textures</span>
+      <span class="px-4 py-1.5 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer" onclick="quickSearch('Sphere')">3D Shapes</span>
+      <span class="px-4 py-1.5 bg-surface-container rounded-full text-xs font-semibold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer" onclick="quickSearch('Leaf')">Organic Flora</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-[#0D1340] rounded-2xl py-10 px-6 mb-24 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div><div class="text-3xl font-extrabold text-white mb-1">25,000+</div><div class="text-xs text-slate-400 font-bold tracking-widest uppercase">PNG Assets</div></div>
+    <div><div class="text-3xl font-extrabold text-white mb-1">12M</div><div class="text-xs text-slate-400 font-bold tracking-widest uppercase">Downloads</div></div>
+    <div><div class="text-3xl font-extrabold text-white mb-1">500K</div><div class="text-xs text-slate-400 font-bold tracking-widest uppercase">Happy Users</div></div>
+    <div><div class="text-3xl font-extrabold text-white mb-1">200+</div><div class="text-xs text-slate-400 font-bold tracking-widest uppercase">Daily Uploads</div></div>
+  </section>
+
+  <!-- FILTER PILLS -->
+  <section class="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <h2 class="text-2xl font-bold tracking-tight shrink-0">Trending Categories</h2>
+    <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" id="filterPills">
+      <button class="filter-btn active px-6 py-2 rounded-full text-sm font-semibold whitespace-nowrap border border-transparent transition-all" data-cat="All" onclick="setCategory('All')">All Assets</button>
+      <button class="filter-btn px-6 py-2 bg-white text-on-surface-variant rounded-full text-sm font-semibold hover:bg-surface-container whitespace-nowrap border border-surface-container-high transition-all" data-cat="Abstract" onclick="setCategory('Abstract')">Abstract</button>
+      <button class="filter-btn px-6 py-2 bg-white text-on-surface-variant rounded-full text-sm font-semibold hover:bg-surface-container whitespace-nowrap border border-surface-container-high transition-all" data-cat="Interior" onclick="setCategory('Interior')">Interior</button>
+      <button class="filter-btn px-6 py-2 bg-white text-on-surface-variant rounded-full text-sm font-semibold hover:bg-surface-container whitespace-nowrap border border-surface-container-high transition-all" data-cat="Technology" onclick="setCategory('Technology')">Technology</button>
+      <button class="filter-btn px-6 py-2 bg-white text-on-surface-variant rounded-full text-sm font-semibold hover:bg-surface-container whitespace-nowrap border border-surface-container-high transition-all" data-cat="Nature" onclick="setCategory('Nature')">Nature</button>
+    </div>
+  </section>
+
+  <!-- CATEGORIES GRID -->
+  <section class="grid grid-cols-3 md:grid-cols-6 gap-3 mb-24">
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('Nature')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🌿</div><h3 class="font-bold text-sm text-on-surface">Botanical</h3><p class="text-[11px] text-outline-variant">4,200 Assets</p></div>
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('Abstract')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">💎</div><h3 class="font-bold text-sm text-on-surface">Crystals</h3><p class="text-[11px] text-outline-variant">1,850 Assets</p></div>
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('Abstract')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🎨</div><h3 class="font-bold text-sm text-on-surface">Abstract</h3><p class="text-[11px] text-outline-variant">6,400 Assets</p></div>
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('Interior')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🏠</div><h3 class="font-bold text-sm text-on-surface">Furniture</h3><p class="text-[11px] text-outline-variant">2,100 Assets</p></div>
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('Technology')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">⌚</div><h3 class="font-bold text-sm text-on-surface">Objects</h3><p class="text-[11px] text-outline-variant">8,900 Assets</p></div>
+    <div class="p-5 bg-white rounded-xl transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_rgba(26,47,170,0.07)] group border border-surface-container-high/50 cursor-pointer" onclick="filterAndScroll('All')"><div class="text-3xl mb-3 group-hover:scale-110 transition-transform">👗</div><h3 class="font-bold text-sm text-on-surface">Fashion</h3><p class="text-[11px] text-outline-variant">3,300 Assets</p></div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-24">
+    <div class="md:col-span-1 bg-gradient-to-br from-[#0D1340] to-primary p-8 rounded-2xl text-white flex flex-col justify-between min-h-[220px]">
+      <div><span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 inline-block">Exclusive</span><h3 class="text-3xl font-bold mb-2">Rare Finds</h3><p class="text-slate-300 text-sm leading-relaxed">Ultra high-resolution 3D scanned objects from hidden collections.</p></div>
+      <button onclick="sortAndScroll('Popular')" class="mt-6 w-fit text-sm font-bold flex items-center gap-2 group">View Collection <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+    </div>
+    <div class="bg-[#FFF9E6] p-8 rounded-2xl text-on-surface flex flex-col justify-between min-h-[220px]">
+      <div><span class="px-3 py-1 bg-yellow-400/20 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 inline-block text-yellow-700">Curated</span><h3 class="text-3xl font-bold mb-2">Staff Picks</h3><p class="text-on-surface-variant text-sm leading-relaxed">Hand-selected assets that meet our highest editorial standards.</p></div>
+      <button onclick="sortAndScroll('Featured')" class="mt-6 w-fit text-sm font-bold flex items-center gap-2 group text-primary">View Collection <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+    </div>
+    <div class="bg-[#FFF0EB] p-8 rounded-2xl text-on-surface flex flex-col justify-between min-h-[220px]">
+      <div><span class="px-3 py-1 bg-red-100 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 inline-block text-error">Hottest</span><h3 class="text-3xl font-bold mb-2">Trending</h3><p class="text-on-surface-variant text-sm leading-relaxed">What the global creative community is downloading right now.</p></div>
+      <button onclick="sortAndScroll('Popular')" class="mt-6 w-fit text-sm font-bold flex items-center gap-2 group text-primary">View Collection <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+    </div>
+    <div class="bg-[#E6F4EA] p-8 rounded-2xl text-on-surface flex flex-col justify-between min-h-[220px]">
+      <div><span class="px-3 py-1 bg-green-200/60 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4 inline-block text-green-800">Fresh</span><h3 class="text-3xl font-bold mb-2">New Arrivals</h3><p class="text-on-surface-variant text-sm leading-relaxed">The latest additions to our ever-growing library of assets.</p></div>
+      <button onclick="sortAndScroll('Free')" class="mt-6 w-fit text-sm font-bold flex items-center gap-2 group text-primary">View Collection <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span></button>
+    </div>
+  </section>
+
+  <!-- ASSET GRID -->
+  <section class="mb-24" id="assetGrid">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight mb-1" id="gridTitle">Most Downloaded Assets</h2>
+        <p class="text-on-surface-variant" id="gridSubtitle">Browse the community favorites</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="sort-btn active px-5 py-2 rounded-full text-sm transition-colors" data-sort="Featured" onclick="setSort('Featured')">Featured</button>
+        <button class="sort-btn px-5 py-2 hover:bg-surface-container rounded-full text-sm transition-colors" data-sort="Popular" onclick="setSort('Popular')">Popular</button>
+        <button class="sort-btn px-5 py-2 hover:bg-surface-container rounded-full text-sm transition-colors" data-sort="Free" onclick="setSort('Free')">Free</button>
+      </div>
+    </div>
+    <div id="searchResultMsg" class="hidden mb-6 text-on-surface-variant text-sm font-medium"></div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 md:gap-6" id="cardGrid"></div>
+    <div id="noResults" class="hidden text-center py-20">
+      <div class="text-5xl mb-4">🔍</div>
+      <h3 class="text-xl font-bold text-on-surface mb-2">No assets found</h3>
+      <p class="text-on-surface-variant text-sm mb-6">Try a different search term or browse by category.</p>
+      <button onclick="clearSearch()" class="px-8 py-3 bg-primary text-on-primary rounded-full font-bold text-sm hover:opacity-90 transition-all">Clear Search</button>
+    </div>
+    <div class="mt-14 text-center" id="loadMoreWrap">
+      <button onclick="showToast('📦 All assets loaded!','info')" class="px-10 py-4 border-2 border-surface-container-highest rounded-full text-sm font-bold hover:bg-surface-container transition-all">Explore All Assets</button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-primary rounded-2xl overflow-hidden relative mb-24 min-h-[380px] flex items-center">
+    <div class="absolute inset-0 opacity-10 pointer-events-none checkerboard"></div>
+    <div class="grid md:grid-cols-2 gap-12 items-center px-8 md:px-12 py-16 relative z-10 w-full">
+      <div>
+        <h2 class="text-4xl font-extrabold text-white mb-5 tracking-tight leading-tight">Become a <span class="font-serif italic font-normal">PNG Please</span> Contributor</h2>
+        <p class="text-on-primary text-lg mb-8 opacity-90 leading-relaxed">Share your assets with a global community of designers and get featured on our front page. We're looking for high-end editorial content.</p>
+        <div class="flex gap-4">
+          <button onclick="openAuth('signup')" class="px-8 py-3 bg-white text-primary font-bold rounded-full transition-transform hover:scale-105 active:scale-95">Get Started</button>
+          <button onclick="showToast('📄 Contributor guidelines coming soon!','info')" class="px-8 py-3 bg-white/10 text-white font-bold rounded-full backdrop-blur-md transition-transform hover:scale-105 active:scale-95">Learn More</button>
+        </div>
+      </div>
+      <div class="hidden md:block relative h-56">
+        <div class="checkerboard w-52 h-52 rounded-xl absolute top-0 right-0 -rotate-12 shadow-2xl flex items-center justify-center p-6 translate-x-2">
+          <img alt="" class="max-w-full max-h-full drop-shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYKkd8fDV2HrtjZbfNAPJG1ko1RGTwJvKkUd9rUYRcuf6Cr4M9m5Wy9ZGKjgtxymZX70jQ3mEMfHZq4I6Lzpsd8jnb2b8uY-3XPAzRO3-eC1rV93hiVjfTIzmqwHg1J3gUCMNj_tcYDdP55zkJospKLlGs9R8vTO4JnghEMUmBsfNT9sRkcDWJ0682m0mU8BokLa-wMQE3tih_MSGa256YnwTN1X8uec3PQMq7WmOgxSs0l7vSXCYlBi8s8ifSNv850BspPerZmbww"/>
+        </div>
+        <div class="checkerboard w-44 h-44 rounded-xl absolute bottom-0 left-8 rotate-6 shadow-2xl flex items-center justify-center p-5">
+          <img alt="" class="max-w-full max-h-full drop-shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5rrK4RgAvAfIQi6DOgUFYiG1Djl9NSFxhPSmgAjjov_rtjPAA1xksSQ2K8-bvHIy3E02RdHYpx_FkS30yrsn7oNA6Yg6Y-GTm0FtMMJ9V9T0UJMkfqm7tIeTjB9GzTgWH7OXl5ysSJm0m_c3DvyFWoJ51gq1GpZDTbN073hegzP1E2FIjlJAQl2A_ahFKeYgunyjqfdbZY1KRWe2GlfyqzCynxzD2EpQ6Ov_xw-pSuyKogN9NdnZkIaHYXD5YoSGVypIJ1k9dEk"/>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-[#0D1340] w-full py-16 px-6 md:px-8">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-10 max-w-screen-2xl mx-auto mb-14">
+    <div>
+      <a class="text-lg font-bold text-white mb-4 block" href="#">PNG Please</a>
+      <p class="text-slate-400 text-sm leading-relaxed mb-6">The premier destination for high-end transparent editorial assets. Built for speed, curated for quality.</p>
+      <div class="flex gap-3">
+        <span onclick="showToast('🌐 Website launching soon!','info')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"><span class="material-symbols-outlined text-sm">public</span></span>
+        <span onclick="showToast('📬 Newsletter coming soon!','info')" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"><span class="material-symbols-outlined text-sm">mail</span></span>
+        <span onclick="copyLink()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"><span class="material-symbols-outlined text-sm">link</span></span>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-5">Platform</h4>
+      <div class="flex flex-col gap-3 text-sm">
+        <span onclick="showToast('📖 About page coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">About</span>
+        <span onclick="showToast('📄 Licensing info coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Licensing</span>
+        <span onclick="openAuth('signup')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Submit</span>
+        <span onclick="showToast('🔌 API docs coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">API</span>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-5">Support</h4>
+      <div class="flex flex-col gap-3 text-sm">
+        <span onclick="showToast('❓ Help center coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Help Center</span>
+        <span onclick="showToast('💬 Community forum coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Community</span>
+        <span onclick="showToast('📝 Thanks for your feedback!','success')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Feedback</span>
+        <span onclick="showToast('🔒 Privacy policy coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Privacy</span>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-5">Legal</h4>
+      <div class="flex flex-col gap-3 text-sm">
+        <span onclick="showToast('📋 Terms coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Terms</span>
+        <span onclick="showToast('🍪 Cookie policy coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Cookies</span>
+        <span onclick="showToast('©️ Copyright info coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Copyright</span>
+        <span onclick="showToast('⚠️ Disclaimer coming soon!','info')" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Disclaimer</span>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-screen-2xl mx-auto pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="text-slate-500 text-xs">© 2025 PNG Please. High-end editorial assets.</p>
+    <div class="flex gap-6">
+      <span onclick="showToast('🌍 Language settings coming soon!','info')" class="text-slate-500 text-xs hover:text-white transition-colors cursor-pointer">English (US)</span>
+      <span onclick="showToast('✅ All systems operational','success')" class="text-slate-500 text-xs hover:text-white transition-colors cursor-pointer">System Status</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ASSET MODAL -->
+<div id="assetModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0D1340]/85 backdrop-blur-[4px] p-4 md:p-8 modal-overlay">
+  <div class="modal-panel relative w-full max-w-[960px] bg-white rounded-[20px] shadow-[0px_32px_64px_rgba(13,19,64,0.3)] overflow-y-auto max-h-[92vh]">
+    <button onclick="closeModal()" class="absolute top-5 right-5 z-[110] p-2 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors">
+      <span class="material-symbols-outlined block">close</span>
+    </button>
+    <div class="p-6 md:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div class="space-y-6">
+          <div class="checkerboard aspect-square rounded-DEFAULT flex items-center justify-center p-8 overflow-hidden group">
+            <img id="modalImg" alt="" class="max-w-full max-h-full object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105" src=""/>
+          </div>
+          <div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-[#0D1340] mb-3" id="modalTitle"></h1>
+            <div class="flex flex-wrap gap-2" id="modalTags"></div>
+          </div>
+        </div>
+        <div class="space-y-8">
+          <div class="grid grid-cols-3 gap-6 py-6 border-y border-surface-container-high">
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">Format</p><p class="text-xl font-bold text-[#0D1340]">PNG</p></div>
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">Resolution</p><p class="text-xl font-bold text-[#0D1340]" id="modalRes"></p></div>
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">File Size</p><p class="text-xl font-bold text-[#0D1340]" id="modalSize"></p></div>
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">Category</p><p class="text-xl font-bold text-[#0D1340]" id="modalCat"></p></div>
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">Downloads</p><p class="text-xl font-bold text-[#0D1340]" id="modalDownloads"></p></div>
+            <div><p class="text-xs font-bold text-outline-variant uppercase tracking-widest mb-1">Access</p><p class="text-xl font-bold" id="modalAccess"></p></div>
+          </div>
+          <div class="space-y-4">
+            <button onclick="handleDownload()" id="downloadBtn" class="w-full h-16 bg-[#1A2FAA] text-white rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.98] transition-all shadow-[0px_12px_24px_rgba(26,47,170,0.2)]">
+              <span class="material-symbols-outlined">download</span> Download PNG
+            </button>
+            <div class="grid grid-cols-2 gap-4">
+              <button onclick="copyLink()" class="flex items-center justify-center gap-2 py-4 rounded-full bg-surface-container-low text-[#0D1340] font-semibold hover:bg-surface-container-high transition-colors active:scale-95">
+                <span class="material-symbols-outlined text-[20px]">link</span> Copy Link
+              </button>
+              <button id="collectionBtn" onclick="toggleCollection()" class="flex items-center justify-center gap-2 py-4 rounded-full bg-surface-container-low text-[#0D1340] font-semibold hover:bg-surface-container-high transition-colors active:scale-95">
+                <span class="material-symbols-outlined text-[20px]">folder_special</span>
+                <span id="collectionBtnText">Add to Collection</span>
+              </button>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-6 rounded-DEFAULT border border-slate-100">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">verified_user</span></div>
+              <div>
+                <h4 class="font-bold text-[#0D1340]">Editorial License</h4>
+                <p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Free for personal and commercial projects with attribution to <span class="font-bold text-primary">PNG Please</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-14 pt-10 border-t border-surface-container-high">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="text-2xl font-extrabold text-[#0D1340]">Similar <span class="font-serif italic font-normal text-tertiary">Discoveries</span></h3>
+          <span onclick="closeModal()" class="text-primary font-bold flex items-center gap-1 hover:underline text-sm cursor-pointer">View All <span class="material-symbols-outlined text-lg">trending_flat</span></span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5" id="similarGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="fixed inset-0 z-[200] hidden items-center justify-center bg-[#0D1340]/85 backdrop-blur-[4px] p-4 modal-overlay">
+  <div class="auth-panel relative w-full max-w-md bg-white rounded-[20px] shadow-[0px_32px_64px_rgba(13,19,64,0.3)] p-8">
+    <button onclick="closeAuth()" class="absolute top-5 right-5 p-2 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined block">close</span></button>
+    <div class="mb-8"><span class="text-lg font-bold text-[#1A2FAA]">PNG Please</span></div>
+    <div id="authLogin">
+      <h2 class="text-2xl font-extrabold text-[#0D1340] mb-1">Welcome back</h2>
+      <p class="text-on-surface-variant text-sm mb-8">Sign in to your account to continue</p>
+      <div class="space-y-4">
+        <div><label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Email</label><input id="loginEmail" type="email" placeholder="you@example.com" class="w-full h-12 px-4 border border-surface-container-high rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface-container-low"/></div>
+        <div><label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Password</label><input id="loginPass" type="password" placeholder="••••••••" class="w-full h-12 px-4 border border-surface-container-high rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface-container-low"/></div>
+        <button onclick="handleLogin()" class="w-full h-12 bg-[#1A2FAA] text-white rounded-full font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all">Sign In</button>
+        <p class="text-center text-sm text-on-surface-variant">Don't have an account? <span onclick="switchAuth('signup')" class="text-primary font-bold cursor-pointer hover:underline">Sign Up</span></p>
+      </div>
+    </div>
+    <div id="authSignup" class="hidden">
+      <h2 class="text-2xl font-extrabold text-[#0D1340] mb-1">Create account</h2>
+      <p class="text-on-surface-variant text-sm mb-8">Join 500K+ creators on PNG Please</p>
+      <div class="space-y-4">
+        <div><label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Name</label><input id="signupName" type="text" placeholder="Your name" class="w-full h-12 px-4 border border-surface-container-high rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface-container-low"/></div>
+        <div><label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Email</label><input id="signupEmail" type="email" placeholder="you@example.com" class="w-full h-12 px-4 border border-surface-container-high rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface-container-low"/></div>
+        <div><label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Password</label><input id="signupPass" type="password" placeholder="Min 8 characters" class="w-full h-12 px-4 border border-surface-container-high rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 bg-surface-container-low"/></div>
+        <button onclick="handleSignup()" class="w-full h-12 bg-[#1A2FAA] text-white rounded-full font-bold text-sm hover:opacity-90 active:scale-[0.98] transition-all">Create Account</button>
+        <p class="text-center text-sm text-on-surface-variant">Already have an account? <span onclick="switchAuth('login')" class="text-primary font-bold cursor-pointer hover:underline">Sign In</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATA
+const ASSETS = [
+  {id:1,  name:'Iridescent Splash',  cat:'Abstract',   badge:'RARE',     free:true,  downloads:2400, res:'4096×4096', size:'14.2 MB', tags:['#3D-ASSET','#IRIDESCENT','#ABSTRACT'], img:'https://lh3.googleusercontent.com/aida-public/AB6AXuB-SwLHyGp883cRGknqBugB8ROMX4sw7HS6KQZlRxdD_5bgPO3cfxA_og1hZ_iBVtglwU_L3Gs04oBJutjrAoo2k5c2P-lEa7w8Nqd0ObzCFQlzRQkt6bANYNNjf_ItBhjk4o8A0wkJ67-8WOAH9OKF-xoBKBCdY_ELj2ML2V2iqogT2hzDuMGBo6DibdrvYj2Qojga88rh27aHTpEO7fCQsZBj9kHltTLaVF5RohKNS5iksrZXQM2PyiKDxVXpCG4_dpV88qYY9oKc'},
+  {id:2,  name:'Nordic Chair',       cat:'Interior',   badge:null,       free:true,  downloads:1800, res:'3000×3000', size:'8.1 MB',  tags:['#FURNITURE','#INTERIOR','#MINIMAL'],   img:'https://lh3.googleusercontent.com/aida-public/AB6AXuDSJ4NrSJOcoZnSEDwHhRh_ih-wK-AkJMulBVareBgmV1cpGw_Z-DlkZAouIwh3P-xaGL26_C45YjaidMRm6hi7jpL5DC7xIru-D8cGxQb4LZnRp9_IXtGTkQYaECLdkzSfcHKmTZiD3WSAIjwKFFA3spxltktGDtUoXK_VML9i6RGo97uzu9fblmgdGHhNNIyc03NtHShb3nQwJ--xtvazXTQgUCFsJQyJpe1ULiTXyqi1q7qg2RvpLVMKtmCAvXTWJptrg2iBR3ud'},
+  {id:3,  name:'Monstera Leaf',      cat:'Nature',     badge:'TRENDING', free:true,  downloads:5100, res:'4096×4096', size:'11.3 MB', tags:['#BOTANICAL','#NATURE','#TROPICAL'],    img:'https://lh3.googleusercontent.com/aida-public/AB6AXuBQDBlqnToyJdBsjaLi9aXj7xcDjLlfl9dRh7avWPkgZK6Ajco3pPGI3vUmkOatG8H5w0zgl0Qfpv-1RGs9q_sZKA9XJtSFAW_M4-fN38QwBEKmn458_GQYw-yuCoTpsTcQMANKWTe7TWtHBOBlZkdO96RzIW1Dzsiy_k7aaJfHewMnAi5ajKp4KojMv9z-_9iJSxsbuR95rCJd0DzlUhHHy_xskozGKze_S_QfiD9CmLzANVtNJRKuBiMTZIXZgLQUPiSGlSK_aJIX'},
+  {id:4,  name:'Glass Orb v2',       cat:'Abstract',   badge:null,       free:false, downloads:940,  res:'4096×4096', size:'16.7 MB', tags:['#3D-ASSET','#GLASS','#ABSTRACT'],      img:'https://lh3.googleusercontent.com/aida-public/AB6AXuBNZnPFJ8v6eS7ihFzcLLPq96W0D-UqtjkvEvd9Cl5dXbaaIcKU0Mhkggz6J5DrqPZsI0lZ7ttFB0onJzezBZ-zUtWhJRwGl0qkVJwEuC7bLIkq00MM0V3_SXP8EOPzlYX0C76DO2gR7YCFykgEsWqk2itQdmc_3fKUfMtT5wV-P2UPjz7lBSVc2_KXvxakp6A0nzugMA59r1w6J1HRuj0u37wMxD_ztaybutNJqBx1ArMcZi38ARV0_WJQ3bcLFMS_W3G3BPjVaXhL'},
+  {id:5,  name:'Sport Sneaker',      cat:'Technology', badge:null,       free:true,  downloads:12000,res:'2400×2400', size:'5.8 MB',  tags:['#SNEAKER','#PRODUCT','#FASHION'],      img:'https://lh3.googleusercontent.com/aida-public/AB6AXuBV2eDZdCrx9M_TvL5PudW5zs-UhioIcMmznJEUtXfA52CHKfsFJr7WXqDtQSsWRy7DMJySZgtODnoWsrtstz74GtoO1KpJMshtooYsvGlSP5g68daj9QqK9UAiBKd0EESyGL8iVuQD3TQ9kkfAqZqs8ajQGa5kidKfcjuDhssBx8daxSllppAYXu4CIxTPLqXWgB1GplVNXD9k2eMCCgSMs3lB8NA6v4NOOKfwb-YNFaXWaKH_PnYxRqSF'},
+  {id:6,  name:'Ultra Laptop',       cat:'Technology', badge:null,       free:true,  downloads:3300, res:'3000×2000', size:'7.4 MB',  tags:['#TECH','#PRODUCT','#DEVICE'],          img:'https://lh3.googleusercontent.com/aida-public/AB6AXuD8oA4cSSQXiIQ2xTE9-ZQpKE_e-uxXPhWD5epHDKXoxG7jhRPCxFxpl4chigS19FwYBP-Xe6hKkzfQSAXB7srzJqoiwQJcjPns0nc41Okn02J0PcxULbEp6DycRNC0NVRulgtS6K_LDsezt23BRW7eQjvnfTG82CMCMJxF2zzPDfxC17uznIzHPb_t3ayIfCyr5QrGet_wrqgQghSkMwBrXmafB3JWn6thjeDBHxjo5qvjJGeip7Xa6Fb3fgkuaIQXv3_EjdwEO77h'},
+  {id:7,  name:'Holo Type',          cat:'Abstract',   badge:null,       free:false, downloads:820,  res:'4096×4096', size:'19.1 MB', tags:['#HOLOGRAPHIC','#TEXT','#ABSTRACT'],    img:'https://lh3.googleusercontent.com/aida-public/AB6AXuDCJ0gxgtx2EMCO8j9jNkmwx8gHfjzgEcgvD-foWNywpFS6Zf_Gr3MuWCYUCFeEH7FJV_j8i6-dw0yL932bI8zCySx_nVOKi58iJgMc66OLMkbtwvFlXbBxeRPTzlCVYeKPeo87ENbUpf1eFiOlmmRgHJde-eUbZ7hpiN8vOgi6mFdk-L-lNIilFpbBiu5Sxvbg6d5z_gK0ut3j86ziVH2g_3RieI03dHhE_g2xghHqeiWskpk4Jlts0ebrA_NRFavTt15YY5IXXa0I'},
+  {id:8,  name:'Studio Portrait',    cat:'Abstract',   badge:null,       free:true,  downloads:1200, res:'2400×3600', size:'9.2 MB',  tags:['#PORTRAIT','#EDITORIAL','#PEOPLE'],    img:'https://lh3.googleusercontent.com/aida-public/AB6AXuBUzlzO4TmwH1wwMDtJmRvh8GvZAcbaZ35H9kEbs26lPzbbckhN4wIbuQ681KffLbXhYkU9jVdYPsaUbrMmfzmd4TrPc7zEle_id_ywi8Oj0wEcXzSAO2gUxMXaYSJvMcWkxilvgau7AqFpVUhmZODbifcIwi_YYocs9oVp06TLOdvngtQg08xuvq7TVQxylZ1BhcAwL4S-_PiQlin56daTaumrNiwo8TsWFlDsDzpU78po2vMEOROLypPjekLZ_sXtGVimIia1ep9Y'},
+  {id:9,  name:'Ether Sphere 01',    cat:'Abstract',   badge:'RARE',     free:false, downloads:2841, res:'4096×4096', size:'12.4 MB', tags:['#3D-ASSET','#IRIDESCENT','#ABSTRACT','#UI-ELEMENT'], img:'https://lh3.googleusercontent.com/aida-public/AB6AXuCPTIuhDGK8vMHZEmIsLnqYF1XiQZUeTNqihI-Pon1CFagEWOI3rReoauO0fmokMzjvNM5ab-Irpw76OthEl-xXzgAvJVcNAnysA_5s5icHfCO5AITFl3R8KZmBsPMzZlo4F1EnEPO83J-EqkDk1ZpHK5r5Qs53NKRwp5tqs-sZCrdVjt7BQhw8nF1DCWYqUvtGjsIv0B4xNsaaq4wtcP-6HtqfBIPqC3QIkV-JAxL9pGhQYFRTFE9cs2gkTgHbgLbMBdry1tUtWlGy'},
+  {id:10, name:'Liquid Chrome 04',   cat:'Abstract',   badge:null,       free:true,  downloads:4700, res:'4096×4096', size:'15.8 MB', tags:['#CHROME','#LIQUID','#3D-ASSET'],       img:'https://lh3.googleusercontent.com/aida-public/AB6AXuCnNTRLVfK543zCZcbGTZNETQC6ne5XhhHpbGcDwAjXNoUqa5Nah6xumLEaQS2QYEP0J3vH0ZNVmYcFlo7we5S_mI78hNJmIxYc9TGYF1n7lwpN_x5Bcyyao2-FCUTdEx871mqOWBAQ73BaNok0bLCQiOXattB82-3t0MOq1yRvJiKluCyGLWlHhvoYdudph9HXO7WgJtmh4NAnkad5lMV7w_xtwsoxzUJOlafaeLqF58cDG4-zzmL4-BnzYuekiq-hc42EDsVIpmSs'},
+  {id:11, name:'Prismatic Shard',    cat:'Abstract',   badge:null,       free:true,  downloads:3100, res:'4096×4096', size:'13.5 MB', tags:['#CRYSTAL','#PRISM','#ABSTRACT'],       img:'https://lh3.googleusercontent.com/aida-public/AB6AXuAIH68tn12bAxuxk4hZMMOZNfH4sgDMWxjBJL8F0WmTxrbMkMnavMV6YfXB-wlL8M4BdAt06hxJnVz4EMtztmKpCQe_P5zJ3pEq6k3hFWK5cGWObF-U4-e_wdxx5S2rIG-0oYI6WxeBTqIkb0WwCuwCkBeHCtqypOkjaEculx6VcMngyxw_34oMlgUu6SYjTOkOOMz8qK2-V8Fkv6G7yH7uXR0dR3SfnLSEZxl8ljDLV1EHJcrY0IAEgNJL1KFgMoV71QPHvaYU5Pi-'},
+  {id:12, name:'Clay Saturn',        cat:'Abstract',   badge:null,       free:true,  downloads:2200, res:'4096×4096', size:'10.9 MB', tags:['#CLAY','#PLANET','#3D-ASSET'],         img:'https://lh3.googleusercontent.com/aida-public/AB6AXuANBRw9DVKt8PdxyqjgIdg9E6xoxJEvlM6L7_8wrmR0JLkBc1mgBPRbSHQoMsywM3c_6whXaqjLfygqCmqoAi8Ot-u9hUqv66EnRjfDXM8Z2OqV_l0nEphL1J33lshW8eqh-yqgAw6Rj_VsvSUxOAwx98b8-5Xo0nRaDB1slqdmFtRJt6K6I3Dd55_vgW7IKbTpNE9zrZgC9x8bHo2IpJYGDghG-H8zgstemMg9hbMvOiEPOLqWAoDqslV57Akff4bzOwloF0B_7NQU'},
+];
+
+// STATE
+let currentCat = 'All', currentSort = 'Featured', currentSearch = '', activeAssetId = null;
+let collection = new Set();
+let dlCounts = {};
+ASSETS.forEach(a => dlCounts[a.id] = a.downloads);
+
+function fmt(n) { return n >= 1000 ? (n/1000).toFixed(n % 1000 === 0 ? 0 : 1)+'k' : String(n); }
+
+// RENDER
+function getFiltered() {
+  let list = [...ASSETS];
+  if (currentCat !== 'All') list = list.filter(a => a.cat === currentCat);
+  if (currentSearch) {
+    const q = currentSearch.toLowerCase();
+    list = list.filter(a => a.name.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q)));
+  }
+  if (currentSort === 'Popular') list.sort((a,b) => b.downloads - a.downloads);
+  else if (currentSort === 'Free') list = list.filter(a => a.free).sort((a,b) => b.downloads - a.downloads);
+  return list;
+}
+
+function renderCards() {
+  const list = getFiltered();
+  const grid = document.getElementById('cardGrid');
+  const noRes = document.getElementById('noResults');
+  const msg = document.getElementById('searchResultMsg');
+  const loadMore = document.getElementById('loadMoreWrap');
+  grid.innerHTML = '';
+  if (!list.length) { noRes.classList.remove('hidden'); msg.classList.add('hidden'); loadMore.classList.add('hidden'); return; }
+  noRes.classList.add('hidden'); loadMore.classList.remove('hidden');
+  msg.textContent = currentSearch ? `Showing ${list.length} result${list.length !== 1 ? 's' : ''} for "${currentSearch}"` : '';
+  msg.classList.toggle('hidden', !currentSearch);
+
+  list.forEach(a => {
+    const inCol = collection.has(a.id);
+    const badge = a.badge ? `<span class="absolute top-2.5 left-2.5 px-2 py-1 ${a.badge==='TRENDING'?'bg-[#93387e]':'bg-primary'} text-white text-[8px] font-bold tracking-widest uppercase rounded-md">${a.badge}</span>` : '';
+    const price = a.free ? `<span class="text-[10px] font-bold text-primary">FREE</span>` : `<span class="text-[10px] font-bold pro-badge">PRO</span>`;
+    const heartStyle = inCol ? `font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;color:#b41340` : '';
+    const heartIcon = inCol ? 'favorite' : 'favorite_border';
+    const div = document.createElement('div');
+    div.className = 'asset-card group';
+    div.innerHTML = `
+      <div class="checkerboard asset-thumb aspect-square rounded-xl mb-3 relative overflow-hidden flex items-center justify-center p-6" onclick="openModal(${a.id})">
+        <img alt="${a.name}" class="max-h-full max-w-full drop-shadow-2xl" src="${a.img}" loading="lazy"/>
+        ${badge}
+        <button class="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-all" onclick="event.stopPropagation();toggleWishlist(${a.id},this)">
+          <span class="material-symbols-outlined text-[16px]" style="${heartStyle}">${heartIcon}</span>
+        </button>
+      </div>
+      <h4 class="font-bold text-sm text-on-surface mb-1 group-hover:text-primary transition-colors cursor-pointer" onclick="openModal(${a.id})">${a.name}</h4>
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] text-outline-variant font-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px]">download</span><span class="dl-${a.id}">${fmt(dlCounts[a.id])}</span></span>
+        ${price}
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+// FILTERS / SORT
+function setCategory(cat) {
+  currentCat = cat; currentSearch = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearSearchBtn').style.display = 'none';
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const active = b.dataset.cat === cat;
+    b.classList.toggle('active', active);
+  });
+  renderCards();
+}
+
+function setSort(s) {
+  currentSort = s;
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === s));
+  renderCards();
+}
+
+function filterAndScroll(cat) { setCategory(cat); scrollToGrid(); }
+function sortAndScroll(s) { setSort(s); scrollToGrid(); }
+function scrollToGrid() { document.getElementById('assetGrid').scrollIntoView({behavior:'smooth',block:'start'}); }
+function resetAll() { setCategory('All'); setSort('Featured'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+// SEARCH
+function handleSearch(val) {
+  currentSearch = val.trim();
+  const btn = document.getElementById('clearSearchBtn');
+  btn.style.display = currentSearch ? 'flex' : 'none';
+  renderCards();
+  if (currentSearch) scrollToGrid();
+}
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearSearchBtn').style.display = 'none';
+  currentSearch = ''; renderCards();
+}
+function quickSearch(term) { document.getElementById('searchInput').value = term; handleSearch(term); }
+
+// MODAL
+function openModal(id) {
+  const a = ASSETS.find(x => x.id === id);
+  activeAssetId = a.id;
+  document.getElementById('modalImg').src = a.img;
+  document.getElementById('modalImg').alt = a.name;
+  document.getElementById('modalTitle').textContent = a.name;
+  document.getElementById('modalRes').textContent = a.res;
+  document.getElementById('modalSize').textContent = a.size;
+  document.getElementById('modalCat').textContent = a.cat;
+  document.getElementById('modalDownloads').textContent = fmt(dlCounts[a.id]);
+  const acc = document.getElementById('modalAccess');
+  acc.textContent = a.free ? 'FREE' : 'PRO';
+  acc.className = 'text-xl font-bold ' + (a.free ? 'text-primary' : 'pro-badge');
+  document.getElementById('modalTags').innerHTML = a.tags.map(t => `<span class="px-4 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold tracking-wide">${t}</span>`).join('');
+  updateCollectionBtn();
+  // similar
+  const sim = ASSETS.filter(x => x.cat === a.cat && x.id !== a.id).slice(0,4);
+  document.getElementById('similarGrid').innerHTML = sim.map(s => `
+    <div class="group cursor-pointer" onclick="openModal(${s.id})">
+      <div class="checkerboard aspect-square rounded-DEFAULT mb-3 overflow-hidden flex items-center justify-center p-4">
+        <img alt="${s.name}" class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-300" src="${s.img}" loading="lazy"/>
+      </div>
+      <p class="font-bold text-sm text-[#0D1340] truncate">${s.name}</p>
+    </div>`).join('');
+  const modal = document.getElementById('assetModal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('assetModal').classList.add('hidden');
+  document.getElementById('assetModal').classList.remove('flex');
+  document.body.style.overflow = '';
+  activeAssetId = null;
+}
+
+document.getElementById('assetModal').addEventListener('click', e => { if (e.target === document.getElementById('assetModal')) closeModal(); });
+
+// DOWNLOAD
+function handleDownload() {
+  if (!activeAssetId) return;
+  const a = ASSETS.find(x => x.id === activeAssetId);
+  if (!a.free) { showToast('🔒 PRO asset — sign up to unlock!','info'); setTimeout(() => openAuth('signup'), 700); return; }
+  dlCounts[activeAssetId]++;
+  document.getElementById('modalDownloads').textContent = fmt(dlCounts[activeAssetId]);
+  document.querySelectorAll('.dl-'+activeAssetId).forEach(el => el.textContent = fmt(dlCounts[activeAssetId]));
+  const btn = document.getElementById('downloadBtn');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">check_circle</span> Downloaded!';
+  btn.classList.add('opacity-75');
+  showToast(`✅ "${a.name}" download started!`,'success');
+  setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('opacity-75'); }, 2500);
+}
+
+// COLLECTION
+function toggleCollection() {
+  if (!activeAssetId) return;
+  const a = ASSETS.find(x => x.id === activeAssetId);
+  if (collection.has(activeAssetId)) { collection.delete(activeAssetId); showToast('Removed from collection','info'); }
+  else { collection.add(activeAssetId); showToast(`💾 "${a.name}" saved to collection!`,'success'); }
+  updateCollectionBtn(); renderCards();
+}
+
+function updateCollectionBtn() {
+  const inCol = collection.has(activeAssetId);
+  document.getElementById('collectionBtnText').textContent = inCol ? 'In Collection' : 'Add to Collection';
+  const btn = document.getElementById('collectionBtn');
+  btn.className = `flex items-center justify-center gap-2 py-4 rounded-full font-semibold transition-colors active:scale-95 ${inCol ? 'bg-primary/10 text-primary hover:bg-primary/20' : 'bg-surface-container-low text-[#0D1340] hover:bg-surface-container-high'}`;
+}
+
+function toggleWishlist(id, btn) {
+  if (collection.has(id)) { collection.delete(id); showToast('Removed from collection','info'); }
+  else { collection.add(id); showToast(`💾 Saved!`,'success'); }
+  const icon = btn.querySelector('.material-symbols-outlined');
+  if (collection.has(id)) { icon.textContent='favorite'; icon.style.fontVariationSettings="'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24"; icon.style.color='#b41340'; }
+  else { icon.textContent='favorite_border'; icon.style.fontVariationSettings="'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24"; icon.style.color=''; }
+}
+
+// COPY
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).catch(()=>{});
+  showToast('🔗 Link copied to clipboard!','success');
+}
+
+// AUTH
+function openAuth(mode) {
+  closeModal(); switchAuth(mode);
+  const m = document.getElementById('authModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  document.body.style.overflow='hidden';
+}
+function closeAuth() {
+  document.getElementById('authModal').classList.add('hidden');
+  document.getElementById('authModal').classList.remove('flex');
+  document.body.style.overflow='';
+}
+function switchAuth(mode) {
+  document.getElementById('authLogin').classList.toggle('hidden', mode!=='login');
+  document.getElementById('authSignup').classList.toggle('hidden', mode!=='signup');
+}
+document.getElementById('authModal').addEventListener('click', e => { if (e.target === document.getElementById('authModal')) closeAuth(); });
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('⚠️ Please fill in all fields','warn'); return; }
+  if (!email.includes('@')) { showToast('⚠️ Enter a valid email','warn'); return; }
+  if (pass.length < 6) { showToast('⚠️ Password too short','warn'); return; }
+  closeAuth(); showToast('👋 Welcome back!','success');
+}
+function handleSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  if (!name||!email||!pass) { showToast('⚠️ Please fill in all fields','warn'); return; }
+  if (!email.includes('@')) { showToast('⚠️ Enter a valid email','warn'); return; }
+  if (pass.length < 8) { showToast('⚠️ Password must be 8+ characters','warn'); return; }
+  closeAuth(); showToast(`🎉 Welcome, ${name}! Account created!`,'success');
+}
+
+// KEYBOARD
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (!document.getElementById('authModal').classList.contains('hidden')) closeAuth();
+    else closeModal();
+  }
+});
+
+// TOAST
+function showToast(msg, type='info') {
+  const c = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.background = type==='success' ? '#0D1340' : type==='warn' ? '#b41340' : '#595c60';
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 280); }, 2800);
+}
+
+// INIT
+renderCards();
+</script>
+</body>
+</html>
