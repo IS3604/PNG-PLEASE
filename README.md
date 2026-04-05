@@ -1,23 +1,23 @@
 # PNG Please — High-End Editorial Assets
 
-A clean, fully self-contained HTML website for browsing and downloading high-quality PNG assets.
+A clean, single-page website for browsing and downloading high-quality PNG assets.
 
 ## Features
+- Browse assets by category (Illustrations, Textures, Icons, etc.)
+- Search and filter by popularity or free/pro
+- Download assets directly from the browser
+- Save assets to a personal collection
+- Responsive design with dark/light theme support
 
-- Browse PNG assets by category (Nature, Abstract, Interior, Technology)
-- Free & PRO asset tiers
-- Download, save to collection, and wishlist functionality
-- Asset detail modals with similar suggestions
-- Login / Sign Up auth flows
-- Filter, sort, and search
+## Hosting on GitHub Pages
 
-## How to Run Locally
+1. Push both files (`index.html` and `README.md`) to a GitHub repository.
+2. Go to **Settings → Pages** in your repo.
+3. Under **Branch**, select `main` and folder `/root`, then click **Save**.
+4. Your site will be live at: `https://<your-username>.github.io/<repo-name>/`
 
-Just open `index.html` in any browser — no build step needed.
-
-## Deploy on GitHub Pages
-
-1. Push this repo to GitHub
-2. Go to **Settings → Pages**
-3. Set source to `main` branch, `/ (root)`
-4. Your site will be live at `https://<your-username>.github.io/<repo-name>/`
+## Tech Stack
+- HTML5 / Vanilla JavaScript
+- Tailwind CSS (CDN)
+- Google Fonts (Plus Jakarta Sans, Instrument Serif)
+- Google Material Symbols
