@@ -870,23 +870,32 @@
             const orig = btn.innerHTML;
             btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">hourglass_top</span> Downloading…';
             btn.classList.add('opacity-75');
+            const filename = `${a.name.replace(/\s+/g, '_')}.png`;
             try {
-                const response = await fetch(a.img);
+                const response = await fetch(a.img, { mode: 'cors' });
+                if (!response.ok) throw new Error('fetch failed');
                 const blob = await response.blob();
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
-                const ext = a.img.split('?')[0].split('.').pop() || 'png';
                 link.href = url;
-                link.download = `${a.name.replace(/\s+/g, '_')}.${ext}`;
+                link.download = filename;
+                link.style.display = 'none';
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
-                URL.revokeObjectURL(url);
+                // Delay revoke so browser has time to start the download
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
                 showToast(`✅ "${a.name}" downloaded!`, 'success');
             } catch (err) {
-                // Fallback: open image in new tab if fetch/CORS fails
-                window.open(a.img, '_blank');
-                showToast(`✅ "${a.name}" opened for download!`, 'success');
+                // Fallback: force download via <a download> without opening a new tab
+                const link = document.createElement('a');
+                link.href = a.img;
+                link.download = filename;
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`✅ "${a.name}" downloaded!`, 'success');
             }
             btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">check_circle</span> Downloaded!';
             setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('opacity-75'); }, 2500);
